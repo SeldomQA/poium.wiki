@@ -26,7 +26,7 @@ page.login_button.click()
 #### 3、支持的定位方式
 selenium-page-objects同样支持8中定位方式。
 
-```
+```python
 from page_objects import PageObject, PageElement
 
 class LoginPage(PageObject):
