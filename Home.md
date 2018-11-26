@@ -1,32 +1,42 @@
-Welcome to the selenium_page_objects wiki!
+首先，欢迎使用selenium-page-objects库，selenium-page-objects基于Selenium实现Page Objects设计模式。仅仅对Selenium的部分API进行封装，努力简化API的使用。
+你可以将selenium-page-objects与任何Python单元测试框架(unittest、pytest)结合使用.
 
-#### Quick Example
--------------
-简单的例子：
+
+#### 1、简单的例子。
+创建一个简单的LoginPage，并使用LoginPage完成登录。
+
 ```python
 from page_objects import PageObject, PageElement
+from selenium import webdriver
 
 class LoginPage(PageObject):
     username = PageElement(id_='username')
     password = PageElement(id_='password')
-    login = PageElement(css='input[type="submit"]')
+    login_button = PageElement(css='input[type="submit"]')
+
+driver = webdriver.Chrome()
+page = LoginPage(driver)
+page.get("https://login.xxx.com")
+page.username.send_keys("username")
+page.username.send_keys("password")
+page.login_button.click()
 
 ```
 
-#### Time Out Example
--------------
-设置元素超时时间：
+#### 2、设置元素超时时间
+默认超时时间为10s.
+
 ```python
 from page_objects import PageObject, PageElement
 
 class BaiduPage(PageObject):
-    search_input = PageElement(id_='kw', timeout=3)
-    search_button = PageElement(id_='su', timeout=10)
+    search_input = PageElement(id_='kw', timeout=5)
+    search_button = PageElement(id_='su', timeout=30)
 ```
 
-#### setting Describe Example
--------------
-设置元素描述：
+#### 3、设置元素描述。
+describe 参数并无实际意义，当你页面元素很多时，用它来增加可读性。
+
 ```python
 
 class LoginPage(PageObject):
@@ -39,30 +49,17 @@ class LoginPage(PageObject):
     user_info = PageElement(css="a.nav_user_name > span", describe="用户信息")
 
 ```
-describe 参数并无实际意义，当你页面元素很多时，用它来增加可读性。
 
-#### Elements Example
--------------
-定义一组元素（完整的例子）：
+
+#### 4、定义一组元素
+有时候我们需要定位一组元素，可以使用 ```PageElements```。
 ```python
 from page_objects import PageObject, PageElement, PageElements
-from selenium import webdriver
-from time import sleep
 
 class BaiduPage(PageObject):
     search_key = PageElement(id_='kw')
     search_button = PageElement(id_='su')
     # 定位一组元素
     search_result = PageElements(xpath="//div/h3/a")
-
-driver = webdriver.Chrome()
-page = BaiduPage(driver)
-page.get("https://www.baidu.com")
-page.search_key.send_keys("selenium")
-page.search_button.click()
-sleep(2)
-
-for result in page.search_result:
-    print(result.text)
 
 ```
