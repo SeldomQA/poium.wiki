@@ -80,3 +80,5 @@ class BaiduPage(PageObject):
     search_result = PageElements(xpath="//div/h3/a")
 
 ```
+
+更多API，请查看右侧 ```Pages``` 列表。
