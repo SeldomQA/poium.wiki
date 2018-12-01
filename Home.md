@@ -24,7 +24,7 @@ page.login_button.click()
 
 ```
 #### 3、支持的定位方式
-selenium-page-objects同样支持8中定位方式。
+selenium-page-objects同样支持8种定位方式。
 
 ```python
 from page_objects import PageObject, PageElement
@@ -40,7 +40,7 @@ class LoginPage(PageObject):
     elem_css = PageElement(css='#id')
 ```      
 
-#### 3、设置元素超时时间
+#### 4、设置元素超时时间
 通过```timeout```参数设置超时时间，默认为10s。
 
 ```python
