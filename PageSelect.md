@@ -37,7 +37,7 @@ def test_select():
 
 * index 对应选项的索引，第1个选项，第2个选项...
 
-* text 对应```>Audi</option>```
+* text 对应选项的名称。
 
 
 
