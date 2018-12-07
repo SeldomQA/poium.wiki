@@ -4,7 +4,7 @@
 
 
 #### 1、简单的例子。
-创建一个简单的LoginPage，并使用LoginPage完成登录。这是会用到```PageObject```和 ```PageElement```
+创建一个简单的LoginPage，并使用LoginPage完成登录。这里会用到```PageObject```和 ```PageElement```
 
 ```python
 from page_objects import PageObject, PageElement
@@ -23,7 +23,7 @@ page.username.send_keys("password")
 page.login_button.click()
 
 ```
-#### 3、支持的定位方式
+#### 2、支持的定位方式
 selenium-page-objects同样支持8种定位方式。
 
 ```python
@@ -40,7 +40,7 @@ class LoginPage(PageObject):
     elem_css = PageElement(css='#id')
 ```      
 
-#### 4、设置元素超时时间
+#### 3、设置元素超时时间
 通过```timeout```参数设置超时时间，默认为10s。
 
 ```python
@@ -51,7 +51,7 @@ class BaiduPage(PageObject):
     search_button = PageElement(id_='su', timeout=30)
 ```
 
-#### 5、设置元素描述。
+#### 4、设置元素描述。
 ```describe``` 参数并无实际意义，当你页面元素很多时，用它来增加可读性。
 
 ```python
@@ -67,7 +67,7 @@ class LoginPage(PageObject):
 
 ```
 
-#### 6、定义一组元素
+#### 5、定义一组元素
 需要定位一组元素，可以使用 ```PageElements```。
 
 ```python
