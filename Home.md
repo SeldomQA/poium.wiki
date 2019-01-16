@@ -1,6 +1,6 @@
-首先，欢迎使用selenium-page-objects库，selenium-page-objects基于Selenium实现Page Objects设计模式。仅仅对Selenium的部分API进行封装，努力简化API的使用。
+首先，欢迎使用poium库，poium基于Selenium/appium实现Page Objects设计模式的测试库。对Selenium/appium的部分API进行封装，努力简化API的使用。
 
-你可以将selenium-page-objects与任何Python单元测试框架(unittest、pytest)结合使用.
+你可以将appium与任何Python单元测试框架(unittest、pytest)结合使用.
 
 
 #### 1、简单的例子。
@@ -24,7 +24,7 @@ page.login_button.click()
 
 ```
 #### 2、支持的定位方式
-selenium-page-objects同样支持8种定位方式。
+poium同样支持8种定位方式。
 
 ```python
 from page_objects import PageObject, PageElement
