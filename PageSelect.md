@@ -1,4 +1,4 @@
-Selenium所提供的下拉框并不太好用，为此selenium-page-object提供了PageSelect类。
+Selenium所提供的下拉框操作并不太好用，为此poium提供了PageSelect类。
 
 例如有以下选择框。
 
@@ -17,7 +17,7 @@ from page_objects import PageSelect, PageObject, PageElement
 from selenium import webdriver
 
 class SelectPage(PageObject):
-    elm = PageElement(xpath="//select")
+    select = PageElement(xpath="//select")
 
 def test_select():
     """测试选择框的操作"""
@@ -25,9 +25,9 @@ def test_select():
     page = SelectPage(dr)
     page.get("http://www.xxxx.com")
 
-    PageSelect(page.elm, value="saab")
-    PageSelect(page.elm, index=2)
-    PageSelect(page.elm, text="Audi")
+    PageSelect(page.select, value="saab")
+    PageSelect(page.select, index=2)
+    PageSelect(page.select, text="Audi")
     
 ```
 
