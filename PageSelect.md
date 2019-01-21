@@ -13,10 +13,10 @@ Selenium所提供的下拉框操作并不太好用，为此poium提供了PageSel
 
 使用方式如下：
 ```python
-from page_objects import PageSelect, PageObject, PageElement
+from poium import Page, PageSelect,, PageElement
 from selenium import webdriver
 
-class SelectPage(PageObject):
+class SelectPage(Page):
     select = PageElement(xpath="//select")
 
 def test_select():
