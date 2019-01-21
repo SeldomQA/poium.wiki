@@ -7,10 +7,10 @@
 创建一个简单的LoginPage，并使用LoginPage完成登录。这里会用到```PageObject```和 ```PageElement```
 
 ```python
-from page_objects import PageObject, PageElement
+from poium import Page, PageElement
 from selenium import webdriver
 
-class LoginPage(PageObject):
+class LoginPage(Page):
     username = PageElement(id_='username')
     password = PageElement(id_='password')
     login_button = PageElement(css='input[type="submit"]')
@@ -27,9 +27,9 @@ page.login_button.click()
 poium同样支持8种定位方式。
 
 ```python
-from page_objects import PageObject, PageElement
+from poium import Page, PageElement
 
-class LoginPage(PageObject):
+class LoginPage(Page):
     elem_id = PageElement(id_='id')
     elem_name = PageElement(name='name')
     elem_class = PageElement(class_='class')
@@ -44,9 +44,9 @@ class LoginPage(PageObject):
 通过```timeout```参数设置超时时间，默认为10s。
 
 ```python
-from page_objects import PageObject, PageElement
+from poium import Page, PageElement
 
-class BaiduPage(PageObject):
+class BaiduPage(Page):
     search_input = PageElement(id_='kw', timeout=5)
     search_button = PageElement(id_='su', timeout=30)
 ```
@@ -55,8 +55,9 @@ class BaiduPage(PageObject):
 ```describe``` 参数并无实际意义，当你页面元素很多时，用它来增加可读性。
 
 ```python
+from poium import Page, PageElement
 
-class LoginPage(PageObject):
+class LoginPage(Page):
     """
     登录page类
     """
@@ -71,9 +72,9 @@ class LoginPage(PageObject):
 需要定位一组元素，可以使用 ```PageElements```。
 
 ```python
-from page_objects import PageObject, PageElement, PageElements
+from poium import Page, PageElement, PageElements
 
-class BaiduPage(PageObject):
+class BaiduPage(Page):
     search_key = PageElement(id_='kw')
     search_button = PageElement(id_='su')
     # 定位一组元素
