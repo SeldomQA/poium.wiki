@@ -32,7 +32,7 @@ from poium import Page, PageElement
 class LoginPage(Page):
     elem_id = PageElement(id_='id')
     elem_name = PageElement(name='name')
-    elem_class = PageElement(class_='class')
+    elem_class = PageElement(class_name='class')
     elem_tag = PageElement(tag='input')
     elem_link_text = PageElement(link_text='this_is_link')
     elem_partial_link_text = PageElement(partial_link_text='is_link')
