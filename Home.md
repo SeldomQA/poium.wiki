@@ -1,6 +1,6 @@
 首先，欢迎使用poium库，poium基于Selenium/appium实现Page Objects设计模式的测试库。对Selenium/appium的部分API进行封装，努力简化API的使用。
 
-你可以将appium与任何Python单元测试框架(unittest、pytest)结合使用.
+你可以将poium与任何Python单元测试框架(unittest、pytest)结合使用.
 
 
 #### 1、简单的例子。
