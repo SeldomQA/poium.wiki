@@ -68,7 +68,27 @@ class LoginPage(Page):
 
 ```
 
-#### 5、定义一组元素
+#### 5、增加log开关
+`log` 有时找不到元素或元素定位的很慢，打开log开关，可以看到更多信息。
+
+```python
+from poium import Page, PageElement
+
+
+class BaiduIndexPage(Page):
+    search_input = PageElement(name='wdss', describe="搜索输入框", log=True)
+    search_button = PageElement(id_='su', describe="搜索按钮", log=True)
+
+```
+执行日志：
+```
+2019-11-21 12:20:03,851 - INFO - 搜索输入框, 1 times search, ('name', 'wdss') 
+2019-11-21 12:20:08,883 - INFO - 搜索输入框, 2 times search, ('name', 'wdss') 
+2019-11-21 12:20:13,907 - INFO - 搜索输入框, 3 times search, ('name', 'wdss') 
+...
+```
+
+#### 6、定义一组元素
 需要定位一组元素，可以使用 ```PageElements```。
 
 ```python
