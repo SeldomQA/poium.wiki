@@ -4,7 +4,7 @@
 
 
 #### 1、简单的例子。
-创建一个简单的LoginPage，并使用LoginPage完成登录。这里会用到```PageObject```和 ```PageElement```
+创建一个简单的LoginPage，并使用LoginPage完成登录。这里会用到```Page```和 ```PageElement```
 
 ```python
 from poium import Page, PageElement
